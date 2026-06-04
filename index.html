@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>熊貓知多D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cute-font: 'ZCOOL KuaiLe', 'Noto Sans TC', sans-serif;
+            --normal-font: 'Noto Sans TC', sans-serif;
+            --panda-green: #4CAF50;
+            --panda-light-green: #E8F5E9;
+            --panda-dark: #2E7D32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--normal-font);
+            background-color: #f4fbf4;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* 固定顯示：FUFA LOGO */
+        .fufa-logo {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 100px;
+            height: auto;
+            z-index: 1000;
+        }
+
+        /* 固定顯示：音樂控制鈕 */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #fff;
+            border: 2px solid var(--panda-green);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .music-control:hover { transform: scale(1.1); }
+
+        /* 固定顯示：頁尾資料來源 */
+        .footer-source {
+            position: fixed;
+            bottom: 15px;
+            left: 20px;
+            font-size: 12px;
+            color: #666;
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .cute-text { font-family: var(--cute-font); }
+
+        /* --- 頁面 1：首頁（熊貓樂園竹林） --- */
+        #welcome-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            position: relative;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* 竹林背景裝飾 */
+        #welcome-page::before, #welcome-page::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 40px;
+            background: repeating-linear-gradient(90deg, #56ab2f, #56ab2f 10px, #a8e6cf 10px, #a8e6cf 20px);
+            opacity: 0.3;
+        }
+        #welcome-page::before { left: 5%; height: 60%; }
+        #welcome-page::after { right: 5%; height: 70%; }
+
+        /* 純CSS可愛熊貓裝飾 */
+        .welcome-panda-deco {
+            width: 100px;
+            height: 80px;
+            background: #fff;
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            border: 4px solid #000;
+            margin-bottom: 20px;
+        }
+        .welcome-panda-deco::before, .welcome-panda-deco::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #000;
+            border-radius: 50%;
+            top: -10px;
+        }
+        .welcome-panda-deco::before { left: -5px; }
+        .welcome-panda-deco::after { right: -5px; }
+
+        .main-title {
+            font-size: 5rem;
+            color: var(--panda-dark);
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0px #fff;
+            letter-spacing: 5px;
+            animation: bounce 2s infinite;
+        }
+
+        .enter-btn {
+            font-family: var(--cute-font);
+            font-size: 2rem;
+            padding: 15px 50px;
+            background-color: #ff8b94;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 0px #ffaaa5;
+            transition: all 0.2s;
+        }
+        .enter-btn:hover { transform: translateY(2px); box-shadow: 0 4px 0px #ffaaa5; }
+        .enter-btn:active { transform: translateY(6px); box-shadow: 0 0px 0px #ffaaa5; }
+
+        /* --- 頁面 2：主內容頁 --- */
+        #main-page {
+            display: none; 
+            padding: 120px 20px 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 4rem;
+            color: var(--panda-dark);
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 0px #fff;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .module-card {
+            background: white;
+            border: 3px solid #000;
+            border-radius: 20px;
+            padding: 40px 20px 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        .module-card::before {
+            content: "🐼";
+            font-size: 2rem;
+            position: absolute;
+            top: -20px;
+            left: calc(50% - 20px);
+            background: #f4fbf4;
+            padding: 0 5px;
+        }
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            background-color: var(--panda-light-green);
+        }
+        .module-card h2 { font-size: 2.2rem; color: #333; }
+
+        .link-card { background: #fff9db; border-color: #fab005; }
+        .link-card::before { content: "✨"; }
+        .link-card:hover { background: #fff3bf; }
+        .link-card a { text-decoration: none; color: inherit; display: block; }
+
+        /* --- 彈出視窗 (Modal) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 40px 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 4px solid var(--panda-green);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+        }
+        .close-modal:hover { color: #333; }
+
+        .modal-body h3 {
+            font-size: 2.5rem;
+            color: var(--panda-dark);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .modal-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto 20px auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background: #eee;
+            min-height: 150px;
+            text-align: center;
+            line-height: 150px;
+            color: #999;
+        }
+        .modal-text { font-size: 1.15rem; line-height: 1.8; text-align: justify; color: #444; }
+
+        /* --- 模塊 E：澳門大熊貓切換選單 --- */
+        .macau-panda-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .panda-tab-btn {
+            font-family: var(--cute-font);
+            font-size: 1.5rem;
+            padding: 15px;
+            border: 2px dashed var(--panda-green);
+            background: #fff;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .panda-tab-btn:hover { background: var(--panda-light-green); transform: scale(1.02); }
+        
+        .panda-detail-view { display: none; margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee; }
+        .back-to-tabs {
+            background: #eee; border: none; padding: 5px 15px; border-radius: 10px;
+            cursor: pointer; margin-bottom: 15px; font-family: var(--cute-font);
+        }
+        .panda-info-list { list-style: none; margin-top: 15px; font-size: 1.1rem; line-height: 1.8; }
+        .panda-info-list li { margin-bottom: 8px; }
+        .panda-info-list strong { color: var(--panda-dark); }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 600px) {
+            .main-title { font-size: 3rem; }
+            .page-title { font-size: 2.5rem; }
+            .fufa-logo { width: 70px; }
+            .modal-content { padding: 25px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="logo.png" alt="【未找到 logo.png 圖片】" class="fufa-logo">
+
+    <button class="music-control" id="music-btn" title="開關音樂">🎵</button>
+    <audio id="bg-music" src="cute-music.mp3" loop></audio>
+
+    <div class="footer-source">資料來源：澳門自然網</div>
+
+    <div id="welcome-page">
+        <div class="welcome-panda-deco"></div>
+        <h1 class="main-title cute-text">大熊貓知多D</h1>
+        <button class="enter-btn" id="enter-btn">進入</button>
+    </div>
+
+    <div id="main-page">
+        <h1 class="page-title cute-text">熊貓知多D</h1>
+        
+        <div class="modules-grid">
+            <div class="module-card" onclick="openModal('A')">
+                <h2 class="cute-text">形態特蹤</h2>
+            </div>
+            <div class="module-card" onclick="openModal('B')">
+                <h2 class="cute-text">大熊貓起源與演變</h2>
+            </div>
+            <div class="module-card" onclick="openModal('C')">
+                <h2 class="cute-text">熊貓名字由來</h2>
+            </div>
+            <div class="module-card" onclick="openModal('D')">
+                <h2 class="cute-text">大熊貓成長過程</h2>
+            </div>
+            <div class="module-card" onclick="openModal('E')">
+                <h2 class="cute-text">澳門的大熊貓介紹</h2>
+            </div>
+            <div class="module-card link-card">
+                <a href="https://www.iam.gov.mo/nature/c/panda/giantPanda" target="_blank">
+                    <h2 class="cute-text">我仲想知多D！ ↗</h2>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeModalForce()">&times;</span>
+            <div class="modal-body" id="modal-body-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- 頁面與音樂控制 ---
+        const welcomePage = document.getElementById('welcome-page');
+        const mainPage = document.getElementById('main-page');
+        const enterBtn = document.getElementById('enter-btn');
+        const musicBtn = document.getElementById('music-btn');
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        enterBtn.addEventListener('click', () => {
+            welcomePage.style.display = 'none';
+            mainPage.style.display = 'block';
+            if(!isPlaying) { playMusic(); }
+        });
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) { pauseMusic(); } else { playMusic(); }
+        });
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.style.animation = "bounce 1s infinite";
+                musicBtn.textContent = "🟢";
+            }).catch(err => { console.log("音樂播放受限:", err); });
+        }
+
+        function pauseMusic() {
+            bgMusic.pause();
+            isPlaying = false;
+            musicBtn.style.animation = "none";
+            musicBtn.textContent = "🔴";
+        }
+
+        // --- 熊貓資料定義 (全數修正為 .png) ---
+        const pandaData = {
+            '開開': { title: '大熊貓開開', img: '開開.png', text: `<li><strong>乳名：</strong>婭林</li><li><strong>譜系編號：</strong>726</li><li><strong>性別：</strong>雄性</li><li><strong>出生日期：</strong>2008年8月24日</li><li><strong>出生地：</strong>成都大熊貓繁育研究基地</li><li><strong>外貌特徵：</strong>四肢修長，體格強壯結實，黑眼圈較大</li><li><strong>性格特徵：</strong>好奇心強，貪玩。</li>` },
+            '心心': { title: '大熊貓心心', img: '心心.png', text: `<li><strong>乳名：</strong>蜀蓉</li><li><strong>譜系編號：</strong>667</li><li><strong>性別：</strong>雌性</li><li><strong>出生日期：</strong>2007年7月5日</li><li><strong>出生地：</strong>成都大熊貓繁育研究基地</li><li><strong>外貌特徵：</strong>面圓，四肢較短，體態圓潤。</li><li><strong>性格特徵：</strong>乖巧可愛，膽小。</li>` },
+            '健健': { title: '大熊貓健健', img: '健健.png', text: `<li><strong>乳名：</strong>大寶</li><li><strong>譜系編號：</strong>1001</li><li><strong>性別：</strong>雄性</li><li><strong>出生日期：</strong>2016年6月26日</li><li><strong>出生地：</strong>澳門大熊貓館</li><li><strong>外貌特徵：</strong>頭較圓、毛髮蓬鬆、耳朵又圓又挺、吻部較闊、鼻較大、四肢粗壯</li><li><strong>性格特徵：</strong>調皮貪玩，是雙胞胎中的哥哥</li>` },
+            '康康': { title: '大熊貓康康', img: '康康.png', text: `<li><strong>乳名：</strong>小寶</li><li><strong>譜系編號：</strong>1002</li><li><strong>性別：</strong>雄性</li><li><strong>出生日期：</strong>2016年6月26日</li><li><strong>出生地：</strong>澳門大熊貓館</li><li><strong>外貌特徵：</strong>頭較尖、吻部較窄長、耳朵摺向前方</li><li><strong>性格特徵：</strong>愛撒嬌，是雙胞胎中的弟弟</li>` }
+        };
+
+        // --- 彈出視窗與動態內容控制 ---
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalBody = document.getElementById('modal-body-content');
+
+        function openModal(moduleType) {
+            let htmlContent = "";
+            if (moduleType === 'A') {
+                htmlContent = `<h3 class="cute-text">形態特徵</h3><img src="形態特徵.png" alt="【未找到 形態特徵.png】" class="modal-img"><p class="modal-text">成年大熊貓身長約150厘米，體重約80-150公斤。體色為鮮明的黑白色，黑色的毛髮長在眼睛周圍、耳朵、鼻、胸口、手和腳上；身體和尾巴皆為白色。黑色的眼圈可以放大眼睛並嚇退其他動物，另外黑白色毛髮可以使大熊貓容易發現同伴並迴避，在冰天雪地或森林中亦是很好的保護色。身上的又粗又厚的毛髮，則起了很好的御寒和保護作用。</p>`;
+            } else if (moduleType === 'B') {
+                htmlContent = `<h3 class="cute-text">大熊貓起源與演變</h3><p class="modal-text">根據化石紀錄，早在800-900萬年前，已生活著大熊貓的直系祖先──雲南祿豐始熊貓，個體約為現代大熊貓的四份之一。距今300萬年前，始熊貓演化為比現代大熊貓小二份之一的小種大熊貓，推測食性已轉為兼食竹類的雜食獸。經歷了200多萬年的冰河時期，小種大熊貓進一步適應亞熱帶竹林生活，體型逐漸增大，到60萬年前即演變為現代大熊貓了。</p>`;
+            } else if (moduleType === 'C') {
+                htmlContent = `<h3 class="cute-text">熊貓名字由來</h3><p class="modal-text">２０世紀４０年代，重慶北碚自然博物館展出的一架大熊貓標本，拉丁文學名意思是“像貓的熊”，中文譯作貓熊，但當時中文的習慣讀法是從右到左，因此大家將“貓熊”念成“熊貓”。其後因俗成通稱為大熊貓或熊貓。</p>`;
+            } else if (moduleType === 'D') {
+                htmlContent = `<h3 class="cute-text">大熊貓成長過程</h3><img src="大熊貓成長過程.png" alt="【未找到 大熊貓成長過程.png】" class="modal-img">`;
+            } else if (moduleType === 'E') {
+                htmlContent = `<h3 class="cute-text">澳門的大熊貓介紹</h3><div id="panda-tabs-container"><p class="modal-text" style="text-align:center;">請選擇你想了解的熊貓：</p><div class="macau-panda-tabs"><button class="panda-tab-btn" onclick="showPandaDetail('開開')">開開</button><button class="panda-tab-btn" onclick="showPandaDetail('心心')">心心</button><button class="panda-tab-btn" onclick="showPandaDetail('健健')">健健</button><button class="panda-tab-btn" onclick="showPandaDetail('康康')">康康</button></div></div><div id="panda-detail-container" class="panda-detail-view"></div>`;
+            }
+            modalBody.innerHTML = htmlContent;
+            modalOverlay.style.display = 'flex';
+        }
+
+        function showPandaDetail(name) {
+            const tabsContainer = document.getElementById('panda-tabs-container');
+            const detailContainer = document.getElementById('panda-detail-container');
+            const data = pandaData[name];
+            tabsContainer.style.display = 'none';
+            detailContainer.style.display = 'block';
+            detailContainer.innerHTML = `<button class="back-to-tabs" onclick="backToPandaTabs()">← 返回選擇</button><h3 class="cute-text" style="font-size:2rem; text-align:left;">${data.title}</h3><img src="${data.img}" alt="【未找到 ${data.img}】" class="modal-img" style="margin: 15px 0;"><ul class="panda-info-list">${data.text}</ul>`;
+        }
+
+        function backToPandaTabs() {
+            document.getElementById('panda-tabs-container').style.display = 'block';
+            document.getElementById('panda-detail-container').style.display = 'none';
+        }
+
+        function closeModal(event) { if(event.target === modalOverlay) { modalOverlay.style.display = 'none'; } }
+        function closeModalForce() { modalOverlay.style.display = 'none'; }
+    </script>
+</body>
+</html>
